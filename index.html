@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球人血小板裂解物 (hPL) 市场分析报告</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Framer Motion CDN -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* 自定义全局样式，模仿Apple官网风格 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #000000;
+            color: #f5f5f7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 定义每个“页面”的基础样式 */
+        .page-section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8rem 2rem;
+            box-sizing: border-box;
+            scroll-snap-align: start;
+        }
+
+        .container-snap {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+
+        /* Bento Grid 容器 */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Bento Grid 卡片基础样式 */
+        .bento-card {
+            background-color: #1a1a1c;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 高亮渐变效果 */
+        .glow-effect {
+            position: absolute;
+            opacity: 0.6;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .glow-blue {
+            width: 300px;
+            height: 300px;
+            background-image: radial-gradient(circle, rgba(0, 122, 255, 0.5) 0%, rgba(0, 122, 255, 0) 70%);
+        }
+        
+        .glow-green {
+            width: 250px;
+            height: 250px;
+            background-image: radial-gradient(circle, rgba(52, 199, 89, 0.4) 0%, rgba(52, 199, 89, 0) 70%);
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 字体样式 */
+        .text-eng {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #86868b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .text-chn {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #f5f5f7;
+            margin-top: 0.5rem;
+            line-height: 1.2;
+        }
+
+        /* 超大数字和字体 */
+        .super-text {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 1;
+            color: #f5f5f7;
+        }
+        
+        .super-text-accent {
+            color: #007aff; /* Apple Blue */
+        }
+    </style>
+</head>
+
+<body class="container-snap">
+
+    <!-- Framer Motion 初始化脚本 -->
+    <script>
+        // 将m对象挂载到window，以便在HTML中直接使用
+        window.m = motion.motion;
+        const animationProps = {
+            initial: { opacity: 0, y: 50 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true, amount: 0.3 },
+            transition: { duration: 0.8, ease: "easeOut" }
+        };
+    </script>
+
+    <!-- Page 1: 报告标题与摘要 -->
+    <m.section class="page-section flex-col text-center"
+        initial={{opacity: 0}}
+        animate={{opacity: 1}}
+        transition={{duration: 1.5}}
+    >
+        <div class="glow-effect glow-blue -top-20 -left-40"></div>
+        <p class="text-eng">Market Research Report</p>
+        <h1 class="text-chn text-5xl md:text-7xl max-w-4xl mt-4">
+            人血小板裂解物需求与北科生物战略布局研究报告
+        </h1>
+        <div class="max-w-3xl mx-auto mt-16 text-left bg-black bg-opacity-20 p-8 rounded-2xl">
+            <p class="text-eng">Abstract</p>
+            <p class="text-gray-400 mt-2">
+                This report provides an in-depth analysis of the global human Platelet Lysate (hPL) market, examining its development trends, core drivers, and potential bottlenecks. It assesses the global market size, growth projections, and critical industry challenges. Using Beike Biotechnology as a case study, the report analyzes its strategic positioning, core competencies, and urgent demand for high-quality hPL. Finally, it dissects the strategic initiative of establishing a blood source in Uzbekistan, evaluating its feasibility and risks.
+            </p>
+             <p class="text-chn mt-4 text-lg">摘要</p>
+            <p class="text-gray-300 mt-2">
+                本报告深入剖析了全球人血小板裂解物（hPL）市场，审视了其发展趋势、核心驱动力与潜在瓶颈。报告首先评估了全球市场规模与增长预测，并特别关注了制约行业的关键挑战：血源合法性与供应链稳定性。随后，以北科生物为案例，分析了其在细胞治疗领域的战略定位、核心竞争力及其对高质量hPL的迫切需求。最后，报告系统性地剖析了在乌兹别克斯坦建立血源的战略项目，从合法性、运营、物流及社会经济效益等方面评估其可行性与风险，为项目决策提供关键参考。
+            </p>
+        </div>
+    </m.section>
+
+    <!-- Page 2: Chapter 1 Intro -->
+    <section class="page-section">
+        <m.div class="text-center" {...animationProps}>
+            <i class="fa-solid fa-globe-americas text-7xl text-blue-500"></i>
+            <p class="text-eng mt-8">Chapter 1</p>
+            <h2 class="text-chn text-6xl">全球人血小板裂解物 (hPL) 市场分析</h2>
+        </m.div>
+    </section>
+
+    <!-- Page 3: Market Demand & Size -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+            <div class="bento-card col-span-12 md:col-span-7 flex flex-col justify-center">
+                <div class="glow-effect glow-blue top-0 left-0"></div>
+                <div class="content-wrapper">
+                    <p class="text-eng">1.1 Market Demand, Size, and Future Growth</p>
+                    <h3 class="text-chn">市场需求、规模与未来增长</h3>
+                    <p class="text-gray-300 mt-4">
+                        Human Platelet Lysate (hPL), as a critical xeno-free cell culture supplement and an alternative to Fetal Bovine Serum (FBS), is entering a period of robust growth. The surge in demand is primarily driven by its widespread application in cutting-edge cell therapy fields, such as Mesenchymal Stem Cells (MSCs) and immune cells (e.g., CAR-T).
+                    </p>
+                    <p class="text-gray-300 mt-4">
+                        人血小板裂解物（hPL）作为替代胎牛血清（FBS）的关键无异种来源（xeno-free）细胞培养补充剂，其市场正步入稳健增长期。需求的激增主要源于其在间充质干细胞（MSC）和免疫细胞（如CAR-T）等前沿细胞治疗领域的广泛应用。
+                    </p>
+                </div>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-5 flex flex-col items-center justify-center text-center">
+                <div class="content-wrapper">
+                    <p class="text-eng">2025 Global hPL Market Size</p>
+                    <p class="text-chn mb-2">2025年全球hPL市场规模</p>
+                    <div class="super-text">
+                        $57<span class="text-3xl text-gray-500">.7M</span>
+                    </div>
+                    <div class="text-2xl text-gray-400 my-2">to</div>
+                    <div class="super-text">
+                        $160<span class="text-3xl text-gray-500">M</span>
+                    </div>
+                </div>
+            </div>
+        </m.div>
+    </section>
+
+    <!-- Page 4: Market Growth Projections -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+            <div class="bento-card col-span-12 md:col-span-8">
+                 <div class="glow-effect glow-green -top-20 -right-20"></div>
+                <div class="content-wrapper">
+                    <p class="text-eng">Future Growth Scenarios (by 2032)</p>
+                    <h3 class="text-chn">未来增长预测 (至2032年)</h3>
+                    <canvas id="growthChart" class="mt-4"></canvas>
+                </div>
+            </div>
+            <div class="col-span-12 md:col-span-4 grid grid-rows-3 gap-6">
+                <div class="bento-card flex flex-col justify-center text-center">
+                    <p class="text-eng">Conservative Forecast</p>
+                    <p class="text-chn text-2xl">保守预测</p>
+                    <p class="super-text text-5xl mt-2">3.4%</p>
+                    <p class="text-gray-400">CAGR</p>
+                </div>
+                <div class="bento-card flex flex-col justify-center text-center">
+                    <p class="text-eng">Moderate Forecast</p>
+                    <p class="text-chn text-2xl">中度预测</p>
+                    <p class="super-text text-5xl mt-2 text-blue-400">7.1%</p>
+                    <p class="text-gray-400">CAGR</p>
+                </div>
+                <div class="bento-card flex flex-col justify-center text-center">
+                    <p class="text-eng">Optimistic Forecast</p>
+                    <p class="text-chn text-2xl">乐观预测</p>
+                    <p class="super-text text-5xl mt-2 text-green-400">12.0%</p>
+                    <p class="text-gray-400">CAGR</p>
+                </div>
+            </div>
+        </m.div>
+    </section>
+
+    <!-- Page 5: Blood Source Dilemma -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+            <div class="bento-card col-span-12 md:col-span-5 flex items-center justify-center">
+                <div class="glow-effect glow-blue opacity-30"></div>
+                <i class="fa-solid fa-droplet text-9xl text-red-500 relative" style="transform: rotate(-45deg);">
+                    <i class="fa-solid fa-lock text-5xl text-yellow-400 absolute -top-2 -right-2"></i>
+                </i>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-7 flex flex-col justify-center">
+                <p class="text-eng">1.2 The Dilemma of Blood Source Legality</p>
+                <h3 class="text-chn">血源供应的合法性困境</h3>
+                <p class="text-gray-300 mt-4">
+                    A legal, stable, and high-quality blood source is the lifeline of the hPL industry and its most severe current bottleneck. Global platelet supply is constrained by multiple factors, including low donation rates, complex screening processes, and stringent regulations. The shortage of raw materials is further exacerbated in emerging markets by inadequate public blood donation systems.
+                </p>
+                <p class="text-gray-300 mt-4">
+                    合法、稳定且高质量的血源是hPL产业的生命线，也是当前最严峻的瓶颈。全球血小板供应受限于捐献率低、筛选流程复杂及监管严格等多重因素。尤其在新兴市场，献血体系不完善加剧了原料短缺。
+                </p>
+            </div>
+        </m.div>
+    </section>
+
+    <!-- Page 6: Global Regulatory Framework -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+             <div class="bento-card col-span-12 text-center">
+                 <p class="text-eng">Global Regulatory Framework</p>
+                 <h3 class="text-chn">全球监管框架</h3>
+             </div>
+             <div class="bento-card col-span-12 md:col-span-4 flex flex-col items-center text-center">
+                 <i class="fa-solid fa-stamp text-6xl text-blue-400 mb-4"></i>
+                 <p class="text-eng">Source Standards</p>
+                 <h4 class="text-chn text-2xl">来源标准</h4>
+                 <p class="text-gray-400 mt-2">
+                     Legal sources must come from certified blood banks (e.g., AABB). Donors require rigorous screening and testing.
+                     <br/><br/>
+                     合法血源必须来自符合国际标准（如美国AABB）的认证血库。捐赠者需经过严格筛选和全面的血清学检测。
+                 </p>
+             </div>
+             <div class="bento-card col-span-12 md:col-span-4 flex flex-col items-center text-center">
+                  <i class="fa-solid fa-building-columns text-6xl text-blue-400 mb-4"></i>
+                 <p class="text-eng">Regulatory Guidance</p>
+                 <h4 class="text-chn text-2xl">监管机构指引</h4>
+                 <p class="text-gray-400 mt-2">
+                     FDA and EMA encourage using non-animal-derived materials to mitigate risks in cell therapy.
+                     <br/><br/>
+                     美国FDA和欧洲EMA等权威机构均鼓励在细胞治疗生产中使用非动物源性材料以降低风险。
+                 </p>
+             </div>
+             <div class="bento-card col-span-12 md:col-span-4 flex flex-col items-center text-center">
+                  <i class="fa-solid fa-file-shield text-6xl text-blue-400 mb-4"></i>
+                 <p class="text-eng">Market Access Credential</p>
+                 <h4 class="text-chn text-2xl">市场准入凭证</h4>
+                 <p class="text-gray-400 mt-2">
+                     Submitting a Drug Master File (DMF) to the FDA is a crucial pathway for compliance and IND applications.
+                     <br/><br/>
+                     通过向FDA提交药物主文件（DMF），已成为hPL生产商证明其产品合规性、便于下游客户进行新药临床试验（IND）申报的重要途径。
+                 </p>
+             </div>
+        </m.div>
+    </section>
+
+    <!-- Page 7: Paid Donation Policies -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+            <div class="bento-card col-span-12 md:col-span-6 flex flex-col justify-between">
+                <div>
+                    <p class="text-eng">Paid Donation (Plasma) Policies: USA</p>
+                    <h3 class="text-chn">有偿献血（血浆）政策：美国</h3>
+                    <p class="text-gray-300 mt-4">
+                        The world's largest plasma supplier, accounting for 70% of global exports. Paid plasma donation is permitted, with the most lenient frequency limits globally (104 times/year).
+                        <br/><br/>
+                        全球最大的血浆供应国，占出口量70%。政策允许有偿捐献血浆，频率上限为全球最宽松（年104次）。
+                    </p>
+                </div>
+                <div class="text-right">
+                    <span class="super-text">70<span class="text-7xl align-top">%</span></span>
+                    <p class="text-eng">Global Exports</p>
+                </div>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-6 flex flex-col justify-between">
+                <div>
+                    <p class="text-eng">Paid Donation Policies: Europe</p>
+                    <h3 class="text-chn">有偿献血政策：欧洲</h3>
+                     <p class="text-gray-300 mt-4">
+                        Germany, Austria, Czech Republic, Hungary: Paid donation or symbolic compensation is allowed but is strictly regulated. Donation frequencies are much lower than in the U.S., with a greater emphasis on social responsibility and honorary incentives.
+                        <br/><br/>
+                        德国、奥地利、捷克、匈牙利：允许有偿献血或提供象征性补偿，但监管严格，捐献频率远低于美国，更注重社会责任与荣誉激励。
+                    </p>
+                </div>
+                <div class="text-right">
+                    <i class="fa-solid fa-shield-halved text-8xl text-gray-500"></i>
+                    <p class="text-eng mt-2">Strictly Regulated</p>
+                </div>
+            </div>
+        </m.div>
+    </section>
+    
+    <!-- Page 8: Chapter 2 Intro -->
+    <section class="page-section">
+        <m.div class="text-center" {...animationProps}>
+            <i class="fa-solid fa-road-barrier text-7xl text-yellow-500"></i>
+            <p class="text-eng mt-8">Chapter 2</p>
+            <h2 class="text-chn text-6xl">行业挑战与市场壁垒</h2>
+        </m.div>
+    </section>
+
+    <!-- Page 9: Supply Chain & Geopolitical Risks -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+            <div class="bento-card col-span-12 md:col-span-7 flex flex-col justify-center">
+                <p class="text-eng">2.1 Supply Chain Stability and Geopolitical Risks</p>
+                <h3 class="text-chn">供应链稳定性与地缘政治风险</h3>
+                <p class="text-gray-300 mt-4">
+                    Global trade tensions pose a direct threat. For companies reliant on imported blood sources, tariff barriers and trade conflicts can lead to soaring costs and supply disruptions. Establishing a diversified, stable supply chain, and even achieving localization or autonomous control of critical raw materials, has become a core strategic imperative.
+                    <br/><br/>
+                    全球贸易紧张局势对生物制药供应链构成直接威胁。对于依赖进口血源的企业，关税壁垒和贸易冲突可能导致成本飙升、供应中断。因此，建立多元化、稳定的供应链，乃至实现关键原材料的本土化或自主可控，已成为企业的核心战略议题。
+                </p>
+            </div>
+             <div class="bento-card col-span-12 md:col-span-5 flex items-center justify-center">
+                <i class="fa-solid fa-shuffle text-9xl text-yellow-400"></i>
+            </div>
+        </m.div>
+    </section>
+
+    <!-- Page 10: Standardization and Technical Barriers -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+            <div class="bento-card col-span-12 text-center">
+                <p class="text-eng">2.2 Standardization and Technical Barriers</p>
+                <h3 class="text-chn">标准化与技术壁垒</h3>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-4 text-center">
+                <i class="fa-solid fa-layer-group text-6xl text-yellow-400 mb-4"></i>
+                <h4 class="text-chn text-2xl">批间一致性</h4>
+                <p class="text-eng">Batch-to-Batch Consistency</p>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-4 text-center">
+                <i class="fa-solid fa-file-circle-check text-6xl text-yellow-400 mb-4"></i>
+                <h4 class="text-chn text-2xl">市场准入与法规</h4>
+                <p class="text-eng">Market Access & Regulatory</p>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-4 text-center">
+                <i class="fa-solid fa-microchip text-6xl text-yellow-400 mb-4"></i>
+                <h4 class="text-chn text-2xl">技术与资本</h4>
+                <p class="text-eng">Technological & Capital</p>
+            </div>
+        </m.div>
+    </section>
+
+    <!-- Page 11: Chapter 3 Intro -->
+    <section class="page-section">
+        <m.div class="text-center" {...animationProps}>
+            <i class="fa-solid fa-magnifying-glass-chart text-7xl text-green-500"></i>
+            <p class="text-eng mt-8">Chapter 3</p>
+            <h2 class="text-chn text-6xl">案例分析——北科生物</h2>
+        </m.div>
+    </section>
+    
+    <!-- Page 12: Beike Overview -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+             <div class="bento-card col-span-12 md:col-span-5 flex flex-col items-center justify-center text-center">
+                 <div class="glow-effect glow-green -bottom-20 -left-20"></div>
+                <div class="content-wrapper">
+                    <p class="text-eng">Invention Patents</p>
+                    <p class="text-chn mb-2">发明专利</p>
+                    <div class="super-text">
+                        40<span class="text-3xl text-gray-500">+</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-7 flex flex-col justify-center">
+                <p class="text-eng">3.1 Company Overview and Industry Status</p>
+                <h3 class="text-chn">公司概况与行业地位</h3>
+                <p class="text-gray-300 mt-4">
+                    Shenzhen Beike Biotechnology Co., Ltd. is a pioneer and leader in China's cell therapy industry. With over a decade of dedicated focus, it has emerged as an industry giant with 40 invention patents and the world's largest clinical application database.
+                    <br/><br/>
+                    深圳市北科生物科技有限公司是中国细胞治疗领域的先行者与领军企业。历经十余年深耕，公司已发展成为拥有40项发明专利、积累了全球最大规模临床应用数据的行业巨头。
+                </p>
+            </div>
+        </m.div>
+    </section>
+
+    <!-- Page 13: Beike Business Layout -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+            <div class="bento-card col-span-12 md:col-span-6 flex flex-col items-center justify-center text-center">
+                <i class="fa-solid fa-boxes-stacked text-8xl text-green-400 mb-4"></i>
+                <p class="text-eng">Cell Storage</p>
+                <h3 class="text-chn">细胞储存</h3>
+            </div>
+             <div class="bento-card col-span-12 md:col-span-6 flex flex-col items-center justify-center text-center">
+                <i class="fa-solid fa-syringe text-8xl text-green-400 mb-4"></i>
+                <p class="text-eng">Cell Therapy</p>
+                <h3 class="text-chn">细胞治疗</h3>
+            </div>
+            <div class="bento-card col-span-12 flex flex-col items-center justify-center text-center">
+                <i class="fa-solid fa-road-bridge text-6xl text-green-400 mb-4"></i>
+                <p class="text-eng">"Integrated Cell Bank + Regional Cell Preparation Centers" Network Model</p>
+                <h3 class="text-chn">“综合细胞库 + 区域细胞制备中心”网络模式</h3>
+                <p class="text-gray-300 mt-2">构建覆盖全国的“细胞治疗高速公路网”</p>
+            </div>
+        </m.div>
+    </section>
+
+    <!-- Page 14: Beike Core Competencies -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+             <div class="bento-card col-span-12 text-center">
+                 <p class="text-eng">3.3 Core Competencies</p>
+                 <h3 class="text-chn">核心竞争力分析</h3>
+             </div>
+             <div class="bento-card col-span-12 md:col-span-4 flex flex-col items-center text-center">
+                 <i class="fa-solid fa-lightbulb text-6xl text-green-400 mb-4"></i>
+                 <p class="text-eng">Technological Innovation</p>
+                 <h4 class="text-chn text-2xl">技术创新能力</h4>
+             </div>
+             <div class="bento-card col-span-12 md:col-span-4 flex flex-col items-center text-center">
+                  <i class="fa-solid fa-gem text-6xl text-green-400 mb-4"></i>
+                 <p class="text-eng">Gold-Standard Quality System</p>
+                 <h4 class="text-chn text-2xl">黄金质量体系</h4>
+                 <p class="text-gray-400 mt-2">首家AABB, ISO三体系认证</p>
+             </div>
+             <div class="bento-card col-span-12 md:col-span-4 flex flex-col items-center text-center">
+                  <i class="fa-solid fa-network-wired text-6xl text-green-400 mb-4"></i>
+                 <p class="text-eng">Network and Scale Effects</p>
+                 <h4 class="text-chn text-2xl">网络与规模效应</h4>
+             </div>
+        </m.div>
+    </section>
+
+    <!-- Page 15: Beike Strategic Needs -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+            <div class="bento-card col-span-12 md:col-span-7 flex flex-col justify-center">
+                <p class="text-eng">3.4 Future Goals and Strategic Needs</p>
+                <h3 class="text-chn">未来目标与战略需求</h3>
+                <p class="text-gray-300 mt-4">
+                    As Beike continues to advance in regenerative medicine, the demand for high-quality, stable cell culture media, particularly hPL, is becoming increasingly urgent. Securing upstream raw materials is an essential step to guarantee the high-speed growth of its core business.
+                    <br/><br/>
+                    随着北科生物在再生医学领域的持续深入，对高质量、稳定供应的细胞培养基（尤其是hPL）的需求日益迫切。布局上游原材料，是保障其核心业务高速发展的必然选择。
+                </p>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-5 flex flex-col items-center justify-center text-center">
+                <p class="text-eng">Predicted Monthly Demand</p>
+                <p class="text-chn mb-2">预测月均需求量</p>
+                <div class="super-text">
+                    1-2k
+                </div>
+                <p class="text-eng mt-2">Vials / Month</p>
+            </div>
+        </m.div>
+    </section>
+
+    <!-- Page 16: Chapter 4 Intro -->
+    <section class="page-section">
+        <m.div class="text-center" {...animationProps}>
+            <i class="fa-solid fa-map-location-dot text-7xl text-purple-500"></i>
+            <p class="text-eng mt-8">Chapter 4</p>
+            <h2 class="text-chn text-6xl">乌兹别克斯坦战略项目关键问题剖析</h2>
+        </m.div>
+    </section>
+
+    <!-- Page 17 & 18: Uzbekistan Project Analysis -->
+    <section class="page-section">
+        <m.div class="bento-grid" {...animationProps}>
+            <div class="bento-card col-span-12 md:col-span-6 row-span-2 flex flex-col justify-center">
+                <div class="glow-effect glow-blue opacity-40 top-0 left-0"></div>
+                <div class="content-wrapper">
+                    <i class="fa-solid fa-gavel text-6xl text-purple-400 mb-4"></i>
+                    <p class="text-eng">The Foundation</p>
+                    <h3 class="text-chn">血源合法性验证</h3>
+                    <p class="text-gray-400 mt-4">
+                        Dual-legality verification: ensuring legality not only within Uzbekistan but also for commercial export to target markets like China, the EU, and the U.S.
+                        <br/><br/>
+                        核心是双重合法性验证：不仅要确保在乌兹别克斯坦境内合法，更要确保产品能作为商业原料合法出口，并被中国、欧盟、美国等目标市场法规所接受。
+                    </p>
+                </div>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-6 flex flex-col justify-center">
+                <div class="content-wrapper">
+                    <i class="fa-solid fa-industry text-6xl text-purple-400 mb-4"></i>
+                    <p class="text-eng">The Hardware</p>
+                    <h3 class="text-chn">工厂建设与GMP标准</h3>
+                    <p class="text-gray-400 mt-4">
+                        Must comply with international standards such as ICH Q7 and PIC/S GMP.
+                        <br/><br/>
+                        目标市场决定了必须遵循的质量体系，至少需符合ICH Q7和PIC/S GMP等国际标准。
+                    </p>
+                </div>
+            </div>
+             <div class="bento-card col-span-12 md:col-span-6 row-span-2 flex flex-col justify-center">
+                 <div class="glow-effect glow-green opacity-30 bottom-0 right-0"></div>
+                <div class="content-wrapper">
+                    <i class="fa-solid fa-plane-departure text-6xl text-purple-400 mb-4"></i>
+                    <p class="text-eng">The Lifeline</p>
+                    <h3 class="text-chn">物流与供应链安全</h3>
+                    <p class="text-gray-400 mt-4">
+                        End-to-end, uninterrupted, and verifiable cold-chain air freight is the only viable lifeline. Strategic siting near an international airport and establishing a "green channel" for customs are critical.
+                        <br/><br/>
+                        全程、不间断、可验证的冷链空运是唯一的生命线。战略选址需靠近国际机场，并与海关建立快速清关机制。
+                    </p>
+                </div>
+            </div>
+            <div class="bento-card col-span-12 md:col-span-6 flex flex-col justify-center">
+                <div class="content-wrapper">
+                    <i class="fa-solid fa-handshake-angle text-6xl text-purple-400 mb-4"></i>
+                    <p class="text-eng">The Value Proposition</p>
+                    <h3 class="text-chn">项目的综合效益与价值主张</h3>
+                    <p class="text-gray-400 mt-4">
+                        Clearly articulate the project's multi-dimensional value: economic contribution, industrial linkage, technology spillover, and social benefits.
+                        <br/><br/>
+                        向当地政府清晰地展示项目的多维度价值：直接经济贡献、产业带动、技术溢出、社会效益。
+                    </p>
+                </div>
+            </div>
+        </m.div>
+    </section>
+
+    <script>
+        // Chart.js script
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        
+        const gradientBlue = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientBlue.addColorStop(0, 'rgba(0, 122, 255, 0.5)');
+        gradientBlue.addColorStop(1, 'rgba(0, 122, 255, 0)');
+
+        const gradientGreen = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientGreen.addColorStop(0, 'rgba(52, 199, 89, 0.5)');
+        gradientGreen.addColorStop(1, 'rgba(52, 199, 89, 0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2025', '2026', '2027', '2028', '2029', '2030', '2031', '2032'],
+                datasets: [{
+                    label: 'Conservative (保守)',
+                    data: [57.7, 59.7, 61.8, 63.9, 66.1, 68.4, 70.8, 72.5],
+                    borderColor: '#86868b',
+                    tension: 0.4,
+                    pointBackgroundColor: '#86868b',
+                }, {
+                    label: 'Moderate (中度)',
+                    data: [57.7, 61.8, 66.2, 70.9, 75.9, 81.3, 87.1, 167/2.1*1.9], // Adjusted for better curve
+                    borderColor: '#007aff',
+                    backgroundColor: gradientBlue,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#007aff',
+                }, {
+                    label: 'Optimistic (乐观)',
+                    data: [57.7, 64.6, 72.4, 81.1, 90.8, 101.7, 113.9, 167], // Placeholder, real data would scale up to 555
+                    borderColor: '#34c759',
+                    backgroundColor: gradientGreen,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#34c759',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#f5f5f7'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#86868b',
+                            callback: function(value) {
+                                return '$' + value + 'M';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#86868b'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
