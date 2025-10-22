@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hPL Market & Beike Biotech Strategic Report</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Framer Motion CDN -->
+    <script src="https://unpkg.com/motion@10.18.0/dist/motion.global.min.js"></script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* Apple-inspired aesthetic */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap');
+        
+        body {
+            background-color: #0d0d0f; /* Slightly darker than #121212 for depth */
+            color: #f5f5f7;
+            font-family: 'Roboto', 'Noto Sans SC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .bento-grid-item {
+            background-color: #1a1a1c; /* Slightly darker than #1d1d1f for contrast */
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.08); /* More subtle border */
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .highlight-glow-blue {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50%;
+            height: 50%;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.15) 0%, rgba(0, 122, 255, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.7;
+        }
+        
+        .highlight-glow-green {
+            position: absolute;
+            bottom: -15%;
+            right: -15%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(52, 199, 89, 0.1) 0%, rgba(52, 199, 89, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        .highlight-glow-purple {
+            position: absolute;
+            top: 20%;
+            right: -20%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(162, 75, 224, 0.12) 0%, rgba(162, 75, 224, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            flex-grow: 1;
+        }
+
+        .text-super {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 1;
+            font-weight: 900;
+        }
+        
+        .text-super-medium {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            line-height: 1;
+            font-weight: 900;
+        }
+
+        .bilingual-sm {
+            font-size: 0.875rem; /* 14px */
+            color: #a1a1a6;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .bilingual-lg {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-top: 0.5rem;
+            line-height: 1.3;
+        }
+        
+        .bilingual-title-sm {
+            font-size: 1.125rem; /* 18px */
+            color: #a1a1a6;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .bilingual-title-lg {
+            font-size: clamp(2.5rem, 6vw, 4rem); /* 40px */
+            font-weight: 900;
+            margin-top: 0.75rem;
+            line-height: 1.1;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 200px; /* Default height for charts */
+            margin-top: 1.5rem;
+        }
+        
+        /* Navigation specific styles */
+        .navbar {
+            background-color: rgba(26, 26, 28, 0.8); /* Semi-transparent dark background */
+            backdrop-filter: blur(10px); /* Frosted glass effect */
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .navbar a {
+            color: #a1a1a6;
+            transition: color 0.3s ease;
+        }
+        .navbar a:hover {
+            color: #f5f5f7;
+        }
+
+        /* Generic line-art styling for icons/shapes */
+        .line-art-icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 3rem;
+            height: 3rem;
+            border: 2px solid;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Gradient line for separation */
+        .gradient-line {
+            height: 1px;
+            background: linear-gradient(to right, rgba(0, 122, 255, 0.0), rgba(0, 122, 255, 0.5), rgba(0, 122, 255, 0.0));
+            margin: 4rem 0;
+        }
+    </style>
+</head>
+<body class="w-full overflow-x-hidden">
+
+    <!-- Fixed Navigation Bar -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 py-4 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-bold text-xl text-white">hPL Report</a>
+            <div class="space-x-4 md:space-x-8">
+                <a href="#chapter1" class="hidden md:inline-block">Chapter 1</a>
+                <a href="#chapter2" class="hidden md:inline-block">Chapter 2</a>
+                <a href="#chapter3" class="hidden md:inline-block">Chapter 3</a>
+                <a href="#chapter4" class="hidden md:inline-block">Chapter 4</a>
+                <a href="#chapter1" class="text-white hover:text-cyan-400"><i class="fas fa-chart-line"></i></a>
+                <a href="#chapter3" class="text-white hover:text-yellow-400"><i class="fas fa-building"></i></a>
+                <a href="#chapter4" class="text-white hover:text-green-400"><i class="fas fa-globe"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pb-24">
+        
+        <!-- Main Title Section -->
+        <header class="text-center mb-16 sm:mb-24" data-motion-initial="{ opacity: 0, y: 50 }" data-motion-in-view="{ opacity: 1, y: 0 }">
+            <p class="bilingual-title-sm text-cyan-400">Market Research Report on Platelet Lysate Demand</p>
+            <h1 class="bilingual-title-lg">血小板裂解物需求市场调研报告</h1>
+            <p class="mt-4 text-gray-400 text-lg max-w-3xl mx-auto">
+                In-depth analysis of the global hPL market, industry challenges, Beike Biotech's strategy, and the Uzbekistan project.
+                <br>
+                深度剖析全球hPL市场、行业挑战、北科生物战略及乌兹别克斯坦项目。
+            </p>
+        </header>
+
+        <!-- Chapter 1 -->
+        <section id="chapter1" class="mb-16 sm:mb-24 pt-16">
+            <div class="mb-12 text-center" data-motion-initial="{ opacity: 0, y: 50 }" data-motion-in-view="{ opacity: 1, y: 0 }">
+                <p class="text-lg text-gray-400">Chapter 1</p>
+                <h2 class="text-4xl font-black tracking-tight text-white">全球人血小板裂解物（hPL）市场分析</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- 1.1 Market Demand & Growth Intro -->
+                <div class="bento-grid-item lg:col-span-2" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-blue"></div>
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">1.1 Market Demand, Size, and Future Growth</p>
+                        <h3 class="bilingual-lg text-cyan-400">市场需求、规模与未来增长</h3>
+                        <p class="mt-4 text-gray-300">
+                            Human Platelet Lysate (hPL), as a critical xeno-free cell culture supplement, is entering a period of robust growth. The surge in demand is primarily driven by its widespread application in cutting-edge cell therapy fields.
+                            <br>
+                            人血小板裂解物（hPL）作为替代胎牛血清（FBS）的关键无异种来源（xeno-free）细胞培养补充剂，其市场正步入稳健增长期。需求的激增主要源于其在间充质干细胞（MSC）和免疫细胞（如CAR-T）等前沿细胞治疗领域的广泛应用。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2025 Market Size -->
+                <div class="bento-grid-item flex flex-col justify-center items-center text-center" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">2025 Global Market Size Projection</p>
+                        <p class="bilingual-lg">2025年全球市场规模预测</p>
+                        <p class="text-super-medium mt-2 text-cyan-400">$160M</p>
+                    </div>
+                </div>
+                
+                <!-- Optimistic CAGR -->
+                <div class="bento-grid-item flex flex-col justify-center items-center" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <i class="fa-solid fa-chart-line text-5xl text-green-400 line-art-icon"></i>
+                        <p class="mt-4 bilingual-sm">Optimistic CAGR by 2032</p>
+                        <p class="bilingual-lg">至2032年乐观年复合增长率</p>
+                        <p class="text-super-medium mt-2 text-green-400">12%</p>
+                    </div>
+                </div>
+
+                <!-- Market Growth Forecast Chart -->
+                <div class="bento-grid-item lg:col-span-4" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">Market Growth Forecast Scenarios (by 2032)</p>
+                        <h3 class="bilingual-lg">市场增长预测 (至2032年)</h3>
+                        <div class="chart-container"><canvas id="marketChart"></canvas></div>
+                        <ul class="mt-4 grid grid-cols-3 gap-4 text-gray-300 text-sm">
+                            <li><span class="font-bold text-cyan-400">Conservative:</span> $72.5-79M (3.4-4.54% CAGR)</li>
+                            <li><span class="font-bold text-purple-400">Moderate:</span> $167M (7.1% CAGR)</li>
+                            <li><span class="font-bold text-green-400">Optimistic:</span> $555M (12.0% CAGR)</li>
+                            <li><span class="font-bold text-cyan-400">保守预测：</span> 7250-7900万美元 (3.4-4.54% CAGR)</li>
+                            <li><span class="font-bold text-purple-400">中度增长预测：</span> 1.67亿美元 (7.1% CAGR)</li>
+                            <li><span class="font-bold text-green-400">乐观预测：</span> 5.55亿美元 (12.0% CAGR)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 1.2 Blood Source Legality Dilemma Intro -->
+                <div class="bento-grid-item lg:col-span-2" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                     <div class="highlight-glow-green"></div>
+                     <div class="content-wrapper">
+                        <i class="fa-solid fa-droplet text-4xl text-red-400 line-art-icon"></i>
+                        <p class="bilingual-sm">1.2 The Dilemma of Blood Source Legality</p>
+                        <h3 class="bilingual-lg text-red-400">血源供应的合法性困境</h3>
+                        <p class="mt-4 text-gray-300">
+                           A legal, stable, and high-quality blood source is the lifeline of the hPL industry and its most severe current bottleneck. Global platelet supply is constrained by low donation rates, complex screening processes, and stringent regulations.
+                           <br>
+                           合法、稳定且高质量的血源是hPL产业的生命线，也是当前最严峻的瓶颈。全球血小板供应受限于捐献率低、筛选流程复杂及监管严格等多重因素。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quality & Traceability -->
+                <div class="bento-grid-item" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <i class="fa-solid fa-vial-virus text-4xl text-yellow-400 line-art-icon"></i>
+                        <p class="bilingual-sm">Core Challenges: Quality & Traceability</p>
+                        <h3 class="bilingual-lg">核心挑战：质量与可追溯性</h3>
+                        <p class="mt-4 text-gray-300">
+                           Regulatory agencies mandate blood sources must be pathogen-free, with clear origins and full traceability.
+                           <br>
+                           监管机构要求血源必须无病原体污染，且来源清晰、全程可追溯。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Global Regulatory Framework -->
+                <div class="bento-grid-item" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <i class="fa-solid fa-gavel text-4xl text-amber-400 line-art-icon"></i>
+                        <p class="bilingual-sm">Global Regulatory Framework</p>
+                        <h3 class="bilingual-lg">全球监管框架</h3>
+                        <ul class="mt-4 space-y-2 text-gray-300 list-disc list-inside">
+                            <li><span class="font-bold">Source Standards:</span> AABB certified blood banks. / <span class="font-bold">来源标准：</span> AABB认证血库。</li>
+                            <li><span class="font-bold">Guidance:</span> FDA & EMA encourage xeno-free. / <span class="font-bold">监管指引：</span> FDA和EMA鼓励无异种来源。</li>
+                            <li><span class="font-bold">Access Credential:</span> DMF submission to FDA. / <span class="font-bold">市场凭证：</span> 向FDA提交DMF。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Paid Donation Policies (Appendix) -->
+                <div class="bento-grid-item lg:col-span-4" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">Appendix: Overview of Paid Donation (Plasma) Policies</p>
+                        <h3 class="bilingual-lg">附：部分国家有偿献血（血浆）政策概览</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+                            <div class="p-3 border rounded-lg border-gray-700 bg-gray-800">
+                                <i class="fa-solid fa-flag-usa text-blue-400 mr-2"></i> <span class="font-bold text-white">United States:</span> Largest plasma supplier, 104 donations/year. / <span class="font-bold text-white">美国：</span> 最大血浆供应国，年104次。
+                            </div>
+                            <div class="p-3 border rounded-lg border-gray-700 bg-gray-800">
+                                <i class="fa-solid fa-flag-de text-black bg-white rounded-full mr-2"></i> <span class="font-bold text-white">Germany:</span> Paid donation, strict regulation. / <span class="font-bold text-white">德国：</span> 允许有偿，严格监管。
+                            </div>
+                            <div class="p-3 border rounded-lg border-gray-700 bg-gray-800">
+                                <i class="fa-solid fa-flag-at text-red-400 mr-2"></i> <span class="font-bold text-white">Austria:</span> Symbolic compensation, social responsibility. / <span class="font-bold text-white">奥地利：</span> 象征性补偿，社会责任。
+                            </div>
+                            <div class="p-3 border rounded-lg border-gray-700 bg-gray-800">
+                                <i class="fa-solid fa-flag-cz text-blue-400 mr-2"></i> <span class="font-bold text-white">Czech Republic:</span> Small cash/gifts, honor incentives. / <span class="font-bold text-white">捷克：</span> 小额现金/礼物，荣誉激励。
+                            </div>
+                            <div class="p-3 border rounded-lg border-gray-700 bg-gray-800">
+                                <i class="fa-solid fa-flag-hu text-green-400 mr-2"></i> <span class="font-bold text-white">Hungary:</span> Similar to Czech, in-kind compensation. / <span class="font-bold text-white">匈牙利：</span> 类似捷克，实物补偿。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Chapter 2 -->
+        <section id="chapter2" class="mb-16 sm:mb-24 pt-16">
+            <div class="mb-12 text-center" data-motion-initial="{ opacity: 0, y: 50 }" data-motion-in-view="{ opacity: 1, y: 0 }">
+                <p class="text-lg text-gray-400">Chapter 2</p>
+                <h2 class="text-4xl font-black tracking-tight text-white">行业挑战与市场壁垒</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 2.1 Supply Chain Stability & Geopolitical Risks Intro -->
+                <div class="bento-grid-item lg:col-span-2" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-purple"></div>
+                    <div class="content-wrapper">
+                        <i class="fa-solid fa-globe-asia text-5xl text-orange-400 line-art-icon"></i>
+                        <p class="bilingual-sm">2.1 Supply Chain Stability & Geopolitical Risks</p>
+                        <h3 class="bilingual-lg text-orange-400">供应链稳定性与地缘政治风险</h3>
+                        <p class="mt-4 text-gray-300">
+                           Global trade tensions directly threaten the biopharmaceutical supply chain. Establishing a diversified, stable, and localized supply chain has become a core strategic imperative for companies.
+                           <br>
+                           全球贸易紧张局势对生物制药供应链构成直接威胁。建立多元化、稳定且本土化的供应链，已成为企业的核心战略议题。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Diversification as Key -->
+                <div class="bento-grid-item flex flex-col justify-center items-center text-center" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">Strategic imperative</p>
+                        <p class="bilingual-lg">战略要务</p>
+                        <p class="text-super-medium mt-2 text-yellow-400">Diversify</p>
+                        <p class="text-2xl font-bold text-gray-400">供应链多元化</p>
+                    </div>
+                </div>
+
+                <!-- 2.2 Standardization & Technical Barriers Intro -->
+                <div class="bento-grid-item lg:col-span-3" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-blue"></div>
+                    <div class="content-wrapper">
+                         <i class="fa-solid fa-flask-vial text-5xl text-purple-400 line-art-icon"></i>
+                        <p class="bilingual-sm">2.2 Standardization and Technical Barriers</p>
+                        <h3 class="bilingual-lg text-purple-400">标准化与技术壁垒</h3>
+                        <p class="mt-4 text-gray-300">
+                            The hPL industry faces significant challenges in standardization and technical hurdles, ranging from batch consistency to complex regulatory approvals and high capital investment.
+                            <br>
+                            hPL产业面临标准化与技术壁垒，涵盖批间一致性、复杂的法规审批及高昂的资本投入。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Batch-to-Batch Consistency -->
+                <div class="bento-grid-item" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <i class="fa-solid fa-clone text-4xl text-cyan-400 line-art-icon"></i>
+                        <p class="bilingual-sm">Challenge: Batch Consistency</p>
+                        <h3 class="bilingual-lg">批间一致性</h3>
+                        <p class="mt-4 text-gray-300">
+                            Donor variability can cause fluctuations. Large-scale pooling is key for quality stability.
+                            <br>
+                            捐赠者个体差异导致波动。大规模汇集是确保质量稳定的关键。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Market Access & Regulatory Hurdles -->
+                <div class="bento-grid-item" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <i class="fa-solid fa-scroll text-4xl text-blue-400 line-art-icon"></i>
+                        <p class="bilingual-sm">Barrier: Market Access & Regulation</p>
+                        <h3 class="bilingual-lg">市场准入与法规壁垒</h3>
+                        <p class="mt-4 text-gray-300">
+                            Strict and varied regulatory approvals (FDA BLA, MDR, NMPA) demand strong international regulatory affairs capabilities.
+                            <br>
+                            各国严格且差异化的监管审批（FDA BLA, MDR, NMPA）要求企业具备强大的国际法规事务能力。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Technological & Capital Barriers -->
+                <div class="bento-grid-item" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <i class="fa-solid fa-money-bill-wave text-4xl text-green-400 line-art-icon"></i>
+                        <p class="bilingual-sm">Barrier: Tech & Capital</p>
+                        <h3 class="bilingual-lg">技术与资本壁垒</h3>
+                        <p class="mt-4 text-gray-300">
+                            Complex manufacturing, high GMP facility, equipment, and talent requirements pose significant entry barriers.
+                            <br>
+                            生产工艺复杂，对GMP设施、精密设备和专业人才要求极高，构成显著障碍。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 3 -->
+        <section id="chapter3" class="mb-16 sm:mb-24 pt-16">
+            <div class="mb-12 text-center" data-motion-initial="{ opacity: 0, y: 50 }" data-motion-in-view="{ opacity: 1, y: 0 }">
+                <p class="text-lg text-gray-400">Chapter 3</p>
+                <h2 class="text-4xl font-black tracking-tight text-white">案例分析——北科生物的战略定位与需求</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 3.1 Company Overview & Industry Status -->
+                <div class="bento-grid-item lg:col-span-3 text-center" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-blue"></div>
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">3.1 Company Overview & Industry Status</p>
+                        <h3 class="bilingual-lg text-yellow-400">公司概况与行业地位</h3>
+                        <p class="mt-4 text-2xl font-bold text-gray-300 max-w-4xl mx-auto">
+                            Shenzhen Beike Biotechnology Co., Ltd. is a pioneer and leader in China's cell therapy industry.
+                            <br>
+                            深圳市北科生物科技有限公司是中国细胞治疗领域的先行者与领军企业。
+                        </p>
+                        <p class="mt-4 text-gray-400 text-base max-w-4xl mx-auto">
+                            With over a decade of dedicated focus, the company has consistently prioritized technological innovation and quality, accumulating the world's largest clinical application database and holding a significant international position.
+                            <br>
+                            历经十余年深耕，公司始终坚持技术创新与质量为本，已积累全球最大规模临床应用数据，在国际生物治疗技术领域占据重要地位。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 3.2 Main Business & Strategic Layout -->
+                <div class="bento-grid-item lg:col-span-2" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="content-wrapper">
+                        <i class="fa-solid fa-dna text-4xl text-cyan-400 line-art-icon"></i>
+                        <p class="bilingual-sm">3.2 Main Business & Strategic Layout</p>
+                        <h3 class="bilingual-lg text-cyan-400">主营业务与战略布局</h3>
+                        <p class="mt-4 text-gray-300">
+                            Beike's core business revolves around "Cell Storage" and "Cell Therapy" through an innovative "**Integrated Cell Bank + Regional Cell Preparation Centers**" network model, forming a nationwide "Cell Therapy Expressway Network."
+                            <br>
+                            北科生物以“细胞储存”和“细胞治疗”为两大业务核心，通过创新的“**综合细胞库 + 区域细胞制备中心**”网络模式，构建了覆盖全国的“细胞治疗高速公路网”。
+                        </p>
+                        <div class="chart-container"><canvas id="businessLayoutChart"></canvas></div>
+                        <p class="text-sm text-gray-400 mt-2">
+                            AABB accreditation for Shenzhen Integrated Cell Bank, world's first for peripheral blood immune cell storage.
+                            <br>
+                            深圳综合细胞库通过AABB认证，人外周血免疫细胞储存技术全球首家。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3.3 Core Competencies -->
+                <div class="bento-grid-item" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-green"></div>
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">3.3 Core Competencies</p>
+                        <h3 class="bilingual-lg text-green-400">核心竞争力分析</h3>
+                        <ul class="mt-4 space-y-3 text-gray-300 list-disc list-inside">
+                            <li><span class="font-bold">Technological Innovation:</span> R&D in core tech, process optimization, upstream automation. / <span class="font-bold">技术创新能力：</span> 核心技术、工艺优化及上游自动化设备布局。</li>
+                            <li><span class="font-bold">Gold-Standard Quality System:</span> >500 SOPs, >650 records, AABB & ISO certified. / <span class="font-bold">黄金质量体系：</span> 超500份标准文件，超650份质量记录，AABB及ISO认证。</li>
+                            <li><span class="font-bold">Network & Scale Effects:</span> Nationwide network for timely and scalable production. / <span class="font-bold">网络与规模效应：</span> 全国性网络布局，兼顾及时性与规模化。</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 3.4 Future Goals & Strategic Needs -->
+                <div class="bento-grid-item lg:col-span-3 text-center" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-blue"></div>
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">3.4 Future Goals & Strategic Needs</p>
+                        <h3 class="bilingual-lg text-purple-400">未来目标与战略需求</h3>
+                        <p class="mt-4 text-gray-300 max-w-3xl mx-auto">
+                            As Beike continues to advance in regenerative medicine, the demand for high-quality, stable supply of cell culture media (especially hPL) is becoming increasingly urgent.
+                            <br>
+                            随着北科生物在再生医学领域的持续深入，对高质量、稳定供应的细胞培养基（尤其是hPL）的需求日益迫切。
+                        </p>
+                        <div class="flex items-center justify-center mt-6">
+                            <p class="text-super-medium text-yellow-400 mr-4">2000</p>
+                            <div>
+                                <p class="text-3xl font-bold text-gray-300">Vials / Month</p>
+                                <p class="text-xl text-gray-400">月均需求量</p>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-400 text-sm">
+                            Securing upstream raw materials is an essential step to guarantee the high-speed growth of its core business.
+                            <br>
+                            布局上游原材料，是保障其核心业务高速发展的必然选择。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 4 -->
+        <section id="chapter4" class="mb-16 sm:mb-24 pt-16">
+            <div class="mb-12 text-center" data-motion-initial="{ opacity: 0, y: 50 }" data-motion-in-view="{ opacity: 1, y: 0 }">
+                <p class="text-lg text-gray-400">Chapter 4</p>
+                <h2 class="text-4xl font-black tracking-tight text-white">乌兹别克斯坦战略项目关键问题剖析</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 4.1 Blood Source Legality -->
+                <div class="bento-grid-item lg:col-span-2" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-red"></div>
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">4.1 Blood Source Legality Verification (The Foundation)</p>
+                        <h3 class="bilingual-lg text-red-400">血源合法性验证 (The Foundation)</h3>
+                        <p class="mt-4 text-gray-300">
+                           The core of this issue is dual-legality verification: ensuring legality not only within Uzbekistan but also for commercial export and acceptance by target market regulations.
+                           <br>
+                           此问题的核心是双重合法性验证：确保在乌兹别克斯坦境内合法，更要确保产品能作为商业原料合法出口，并被目标市场法规所接受。
+                        </p>
+                        <ul class="mt-4 space-y-2 text-gray-300 list-disc list-inside">
+                            <li><span class="font-bold">Key Due Diligence:</span> Uzbekistan's national laws for blood products. / <span class="font-bold">关键尽调：</span> 乌国血液制品国家法律。</li>
+                            <li><span class="font-bold">Ethical Consent:</span> International ethical donor Informed Consent requirements. / <span class="font-bold">伦理同意：</span> 国际伦理捐赠者知情同意。</li>
+                            <li><span class="font-bold">Government Authorization:</span> Scope of local government authority vs. national approval. / <span class="font-bold">政府授权：</span> 地方政府权限与国家批准。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4.2 Facility Construction & GMP Standards -->
+                <div class="bento-grid-item lg:col-span-2" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-blue"></div>
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">4.2 Facility Construction & GMP Standards (The Hardware)</p>
+                        <h3 class="bilingual-lg text-blue-400">工厂建设与GMP标准 (The Hardware)</h3>
+                        <p class="mt-4 text-gray-300">
+                           The core principle of facility construction is "standard-first." The target market dictates the quality system to be followed, which must at a minimum comply with ICH Q7 and PIC/S GMP.
+                           <br>
+                           工厂建设的核心是标准先行。目标市场决定了必须遵循的质量体系，至少需符合ICH Q7和PIC/S GMP。
+                        </p>
+                        <ul class="mt-4 space-y-2 text-gray-300 list-disc list-inside">
+                            <li><span class="font-bold">Action Plan:</span> Beike's technical reserves for GMP facility & equipment. / <span class="font-bold">行动方案：</span> 北科生物GMP厂房与设备技术储备。</li>
+                            <li><span class="font-bold">Gap Analysis:</span> Strict comparison of internal equipment with international standards. / <span class="font-bold">差距分析：</span> 内部设备与国际标准严格对比。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4.3 Logistics & Supply Chain Security -->
+                <div class="bento-grid-item lg:col-span-2" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-cyan"></div>
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">4.3 Logistics & Supply Chain Security (The Lifeline)</p>
+                        <h3 class="bilingual-lg text-cyan-400">物流与供应链安全 (The Lifeline)</h3>
+                        <p class="mt-4 text-gray-300">
+                           As a landlocked country, Uzbekistan means that end-to-end, uninterrupted, and verifiable cold-chain air freight is the only viable lifeline.
+                           <br>
+                           乌兹别克斯坦作为内陆国，意味着全程、不间断、可验证的冷链空运是唯一的生命线。
+                        </p>
+                        <ul class="mt-4 space-y-2 text-gray-300 list-disc list-inside">
+                            <li><span class="font-bold">Strategic Siting:</span> Prioritize location near airports with stable international cargo routes (e.g., Tashkent). / <span class="font-bold">战略选址：</span> 优先靠近国际货运机场（如塔什干）。</li>
+                            <li><span class="font-bold">Customs Cooperation:</span> "Green channel" for rapid biological product clearance. / <span class="font-bold">海关合作：</span> 建立生物制品快速清关“绿色通道”。</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 4.4 Project's Comprehensive Benefits -->
+                <div class="bento-grid-item lg:col-span-2" data-motion-initial="{ opacity: 0, scale: 0.9 }" data-motion-in-view="{ opacity: 1, scale: 1 }">
+                    <div class="highlight-glow-green"></div>
+                    <div class="content-wrapper">
+                        <p class="bilingual-sm">4.4 Project's Comprehensive Benefits & Value Proposition</p>
+                        <h3 class="bilingual-lg text-green-400">项目的综合效益与价值主张 (The Value)</h3>
+                        <p class="mt-4 text-gray-300">
+                           Clearly articulating the project's multi-dimensional value to the local government is key to a successful partnership.
+                           <br>
+                           向当地政府清晰地展示项目的多维度价值是合作成功的关键。
+                        </p>
+                        <ul class="mt-4 space-y-2 text-gray-300 list-disc list-inside">
+                            <li><span class="font-bold">Direct Economic:</span> Quantified investment, tax revenue, job creation. / <span class="font-bold">直接经济贡献：</span> 量化投资、税收、就业。</li>
+                            <li><span class="font-bold">Industrial Linkage:</span> Upstream and downstream stimulus. / <span class="font-bold">产业带动：</span> 拉动上下游产业。</li>
+                            <li><span class="font-bold">Tech Spillover:</span> Introduce advanced biotech and GMP. / <span class="font-bold">技术溢出：</span> 引入先进生物技术和GMP。</li>
+                            <li><span class="font-bold">Social Benefits:</span> Enhance local medical tech & international image. / <span class="font-bold">社会效益：</span> 提升当地医疗技术与国际形象。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Framer Motion Initialization
+        document.addEventListener("DOMContentLoaded", () => {
+            const { inView, animate } = motion;
+
+            document.querySelectorAll('[data-motion-initial]').forEach(element => {
+                const initial = JSON.parse(element.dataset.motionInitial.replace(/'/g, '"'));
+                const inViewStyles = JSON.parse(element.dataset.motionInView.replace(/'/g, '"'));
+                
+                // Set initial styles immediately to avoid FOUC
+                Object.assign(element.style, initial);
+
+                inView(element, () => {
+                    animate(element, inViewStyles, { duration: 0.8, delay: 0.2, easing: [0.17, 0.55, 0.55, 1] });
+                }, { amount: 0.2 }); // Trigger when 20% of element is in view
+            });
+        });
+        
+        // Chart.js Initialization
+        Chart.defaults.color = 'rgba(245, 245, 250, 0.7)';
+        Chart.defaults.font.family = "'Roboto', 'Noto Sans SC', sans-serif";
+        Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+        Chart.defaults.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+
+        // Chart 1: Market Growth Forecast
+        const marketChartCtx = document.getElementById('marketChart');
+        if (marketChartCtx) {
+            new Chart(marketChartCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Conservative', 'Moderate', 'Optimistic'],
+                    datasets: [{
+                        label: 'Market Size by 2032 (in Million USD)',
+                        data: [79, 167, 555],
+                        backgroundColor: [
+                            'rgba(0, 122, 255, 0.7)',  /* Blue */
+                            'rgba(162, 75, 224, 0.7)', /* Purple */
+                            'rgba(52, 199, 89, 0.7)'   /* Green */
+                        ],
+                        borderColor: [
+                            'rgba(0, 122, 255, 1)',
+                            'rgba(162, 75, 224, 1)',
+                            'rgba(52, 199, 89, 1)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: false, // Title is handled by HTML
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                callback: function(value) { return '$' + value + 'M'; }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Chart 2: Beike Business Layout (Example - could be more specific with real data)
+        const businessLayoutChartCtx = document.getElementById('businessLayoutChart');
+        if (businessLayoutChartCtx) {
+            new Chart(businessLayoutChartCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Cell Storage', 'Cell Therapy'],
+                    datasets: [{
+                        label: 'Beike Business Focus',
+                        data: [45, 55], // Example distribution
+                        backgroundColor: [
+                            'rgba(0, 122, 255, 0.7)', /* Blue */
+                            'rgba(52, 199, 89, 0.7)'  /* Green */
+                        ],
+                        borderColor: [
+                            'rgba(0, 122, 255, 1)',
+                            'rgba(52, 199, 89, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        title: {
+                            display: false,
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
